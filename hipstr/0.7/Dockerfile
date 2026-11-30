@@ -36,7 +36,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /src/HipSTR /usr/local/bin/HipSTR
-COPY --from=build /src/scripts /opt/hipstr/scripts
+#COPY --from=build /src/scripts /opt/hipstr/scripts
 
 ENTRYPOINT ["HipSTR"]
 CMD ["--help"]
