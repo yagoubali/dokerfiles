@@ -1,7 +1,8 @@
 # ---------- build stage ----------
 FROM ubuntu:24.04 AS build
-ARG HIPSTR_VERSION="main"
+ARG HIPSTR_VERSION=master
 ENV DEBIAN_FRONTEND=noninteractive
+
 
 
 
@@ -19,7 +20,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /src
 RUN git clone --depth 1 --branch ${HIPSTR_VERSION} \
-        https://github.com/gymrek-lab/hipstr . \
+        https://github.com/HipSTR-Tool/HipSTR.git . \
     && make -j"$(nproc)"
 
 # ---------- runtime stage ----------
