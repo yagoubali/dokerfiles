@@ -23,11 +23,8 @@ WORKDIR /src
 ARG HIPSTR_COMMIT=master
 
 WORKDIR /src
-RUN git init \
-    && git remote add origin https://github.com/HipSTR-Tool/HipSTR.git \
-    && git fetch --depth 1 origin ${HIPSTR_COMMIT} \
-    && git checkout FETCH_HEAD \
-    && make -j"$(nproc)"
+RUN git clone https://github.com/HipSTR-Tool/HipSTR && cd HipSTR && make version && make
+
 
 
 # ---------- runtime stage ----------
