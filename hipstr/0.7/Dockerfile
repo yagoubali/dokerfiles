@@ -7,7 +7,8 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 
 # Install build tools and HTSlib compression dependencies
-RUN apt-get update && apt-get install -y \
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     ca-certificates \
     git \
@@ -16,8 +17,7 @@ RUN apt-get update && apt-get install -y \
     liblzma-dev \
     libssl-dev \
     zlib1g-dev \
-    g++ \
-   libhts-dev  
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src
 
