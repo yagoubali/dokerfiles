@@ -16,7 +16,8 @@ RUN apt-get update && apt-get install -y \
     liblzma-dev \
     libssl-dev \
     zlib1g-dev \
-RUN apt-get install make g++ zlib1g-dev libhts-dev libbz2-dev liblzma-dev
+    g++ \
+   libhts-dev  
 
 WORKDIR /src
 
