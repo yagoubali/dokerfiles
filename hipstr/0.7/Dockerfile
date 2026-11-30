@@ -16,7 +16,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     liblzma-dev \
     libssl-dev \
     zlib1g-dev \
-    && rm -rf /var/lib/apt/lists/*
+RUN apt-get install make g++ zlib1g-dev libhts-dev libbz2-dev liblzma-dev
 
 WORKDIR /src
 
