@@ -19,9 +19,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src
+
+# Clone the repository and compile HipSTR
 RUN git clone --depth 1 --branch ${HIPSTR_VERSION} \
-        https://github.com/HipSTR-Tool/HipSTR.git . \
-    && make -j"$(nproc)"
+    https://github.com/HipSTR-Tool/HipSTR.git . \
+    && make -j $(nproc)
 
 # ---------- runtime stage ----------
 FROM ubuntu:24.04
