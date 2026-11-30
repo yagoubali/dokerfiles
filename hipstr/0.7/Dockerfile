@@ -7,10 +7,11 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 
 # Install build tools and HTSlib compression dependencies
-
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     ca-certificates \
+    g++-11 \
+    gcc-11 \
     git \
     libbz2-dev \
     libcurl4-openssl-dev \
@@ -24,7 +25,7 @@ WORKDIR /src
 ARG HIPSTR_COMMIT=master
 
 WORKDIR /src
-RUN git clone https://github.com/HipSTR-Tool/HipSTR  && cd HipSTR && make
+RUN git clone https://github.com/HipSTR-Tool/HipSTR  && cd HipSTR && make CC=gcc-11 CXX=g++-11 -j"$(nproc)"
 
 
 
