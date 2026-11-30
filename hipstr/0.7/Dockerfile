@@ -7,7 +7,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 
 # Install build tools and HTSlib compression dependencies
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apt-get update && apt-get install -y \
     build-essential \
     ca-certificates \
     git \
