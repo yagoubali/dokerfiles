@@ -1,11 +1,20 @@
 # ---------- build stage ----------
-FROM ubuntu:22.04 AS build
+FROM ubuntu:24.04 AS build
 ARG HIPSTR_VERSION=v0.7
 ENV DEBIAN_FRONTEND=noninteractive
 
+
+
+# Install build tools and HTSlib compression dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        build-essential git ca-certificates zlib1g-dev libbz2-dev liblzma-dev \
-        libcurl4-openssl-dev \
+    build-essential \
+    ca-certificates \
+    git \
+    libbz2-dev \
+    libcurl4-openssl-dev \
+    liblzma-dev \
+    libssl-dev \
+    zlib1g-dev \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src
@@ -14,7 +23,7 @@ RUN git clone --depth 1 --branch ${HIPSTR_VERSION} \
     && make -j"$(nproc)"
 
 # ---------- runtime stage ----------
-FROM ubuntu:22.04
+FROM ubuntu:24.04
 RUN apt-get update && apt-get install -y --no-install-recommends \
         zlib1g libbz2-1.0 liblzma5 libcurl4 \
     && rm -rf /var/lib/apt/lists/*
