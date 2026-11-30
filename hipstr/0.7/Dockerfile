@@ -23,7 +23,7 @@ WORKDIR /src
 ARG HIPSTR_COMMIT=master
 
 WORKDIR /src
-RUN git clone https://github.com/HipSTR-Tool/HipSTR && cd HipSTR && make version && make
+RUN git clone https://github.com/HipSTR-Tool/HipSTR  && cd HipSTR && make
 
 
 
