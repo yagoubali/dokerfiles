@@ -20,10 +20,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /src
 
-# Clone the repository and compile HipSTR
-RUN git clone --depth 1 --branch ${HIPSTR_VERSION} \
-    https://github.com/HipSTR-Tool/HipSTR.git . \
-    && make -j $(nproc)
+ARG HIPSTR_COMMIT=master
+
+WORKDIR /src
+RUN git init \
+    && git remote add origin https://github.com/HipSTR-Tool/HipSTR.git \
+    && git fetch --depth 1 origin ${HIPSTR_COMMIT} \
+    && git checkout FETCH_HEAD \
+    && make -j"$(nproc)"
+
 
 # ---------- runtime stage ----------
 FROM ubuntu:24.04
