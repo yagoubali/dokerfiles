@@ -1,5 +1,5 @@
 # Use an official OpenJDK base image as Nextflow requires Java 11 or later
-FROM ubuntu:22.04
+FROM ubuntu:24.04
 
 # Prevent interactive prompts during installation
 ENV DEBIAN_FRONTEND=noninteractive
@@ -22,7 +22,6 @@ RUN apt-get update && apt-get install -y \
     libseccomp-dev \
     pkg-config \
     squashfs-tools \
-    cryptsetup \
     libssl-dev \
     uuid-dev \
     libgpgme11-dev \
