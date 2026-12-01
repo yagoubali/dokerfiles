@@ -38,5 +38,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY --from=build /src/HipSTR /usr/local/bin/HipSTR
 #COPY --from=build /src/scripts /opt/hipstr/scripts
 
+ENV PATH="/usr/local/bin/HipSTR:${PATH}"
+
 ENTRYPOINT ["HipSTR"]
 CMD ["--help"]
