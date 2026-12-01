@@ -61,6 +61,7 @@ RUN curl -sS https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.
     rm /tmp/miniconda.sh && \
     /opt/conda/bin/conda clean -afy
 
+
 # Install necessary system dependencies (curl and bash)
 # RUN apt-get update && \
 #     apt-get install -y --no-install-recommends \
@@ -73,13 +74,17 @@ RUN curl -sS https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.
 WORKDIR /usr/local/bin
 
 # Download the specific Nextflow binary version, make it executable, and initialize it
-RUN curl -Ls -o nextflow https://github.com/nextflow-io/nextflow/releases/download/v26.04.1/nextflow && \
+RUN curl -s https://get.nextflow.io | bash  && \
     chmod +x nextflow && \
+    mkdir ~/bin && mv nextflow  ~/bin/ && \
     nextflow -version && \
     mkdir -p /data  && \
     chmod -R 777 /data
 
 
+
+
+RUN export NXF_HOME=26.04.1
 # Set the working directory for data processing tasks
 WORKDIR /data
 
